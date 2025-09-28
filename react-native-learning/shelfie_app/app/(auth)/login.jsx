@@ -30,6 +30,9 @@ const Login = () => {
         <Link href="/register" style={styles.link}>
             <ThemedText style={{ textAlign: "center" }}>Register Instead</ThemedText>
         </Link>
+        <Link href="/" style={styles.link}>
+        <ThemedText>Home</ThemedText>
+      </Link>
     </ThemedView>
   )
 }
