@@ -1,4 +1,5 @@
-import { StyleSheet, Pressable, Text } from 'react-native'
+import { StyleSheet, Text } from 'react-native'
+import { useState } from 'react'
 
 //themed components
 import ThemedView from '../../components/ThemedView'
@@ -7,23 +8,56 @@ import ThemedText from '../../components/ThemedText'
 import { Link } from 'expo-router'
 import { Colors } from '../../constants/Colors'
 import ThemedButton from '../../components/ThemedButton'
+import ThemedTextInput from '../../components/ThemedTextInput'
+import { useUser } from '../../hooks/useUser'
 
 const Login = () => {
 
-    const handleSubmit = () => {
-        console.log('Login Form Submitted')
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [ error, setError ] = useState(null);
+
+    const { login } = useUser()
+
+    const handleSubmit = async () => {
+        setError(null);
+
+        try { 
+            await login( email, password );
+        } catch (error) { 
+            setError(error.message);
+        }
     }
 
   return (
     <ThemedView style={styles.container}>
-        <Spacer />
         <ThemedText title={true} style={styles.title}>
             Login To Your Account
         </ThemedText>
+        <Spacer />
+
+        <ThemedTextInput 
+            style={{ width: '80%', marginBottom: 20 }}
+            keyboardType="email-address"
+            placeholder="Email"
+            onChangeText={setEmail}
+            value={email}
+        />
+
+        <ThemedTextInput 
+            style={{ width: '80%', marginBottom: 20 }}
+            placeholder="Password"
+            onChangeText={setPassword}
+            value={password}
+            secureTextEntry={true}
+        />
 
        <ThemedButton onPress={handleSubmit}>
             <Text style={ { color: "#f2f2f2" } }> Login </Text>
        </ThemedButton>
+
+        <Spacer/>
+        { error && <ThemedText style={styles.error}>{error}</ThemedText> }
 
         <Spacer height={100}/>
 
@@ -56,6 +90,14 @@ const styles = StyleSheet.create({
    },
    pressed: {
     opacity: 0.8
-   }
-
+   },
+   error: {
+    color: Colors.warning,
+    padding: 10,
+    backgroundColor: '#f5c1c8',
+    borderColor: Colors.warning,
+    borderWidth: 1,
+    borderRadius: 6,
+    marginHorizontal: 10,
+  }
 })

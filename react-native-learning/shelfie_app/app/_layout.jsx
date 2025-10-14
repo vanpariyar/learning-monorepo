@@ -2,6 +2,7 @@ import { StyleSheet, Text, useColorScheme, View } from 'react-native'
 import { Slot, Stack } from 'expo-router'
 import { Colors } from '../constants/Colors';
 import { StatusBar } from 'expo-status-bar';
+import { UserProvider } from '../context/UserContext';
 
 
 const RootLayout = () => {
@@ -9,7 +10,7 @@ const RootLayout = () => {
     const theme = Colors[colorScheme] ?? Colors.light
 
     return(
-        <>
+        <UserProvider>
             <StatusBar value="auto" />
             <Stack screenOptions={{
                 headerStyle: { backgroundColor: theme.navBackground },
@@ -21,7 +22,7 @@ const RootLayout = () => {
                 <Stack.Screen name='about' options={{ title: "About" }} />
                 <Stack.Screen name='contact' options={{ title: "Contact" }} />
             </Stack>
-        </>
+        </UserProvider>
     )
 }
 
