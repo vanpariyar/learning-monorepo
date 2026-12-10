@@ -1,0 +1,32 @@
+{
+	"name": "editors-choice",
+	"version": "0.1.0",
+	"description": "This Blocks let editors choice their own post to display in frontend.",
+	"author": "The WordPress Contributors",
+	"license": "GPL-2.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"dev": "concurrently -n \"SERVER,WATCH\" -c \"green,blue\" \"npm run start\" \"npm run server\"",
+		"build": "wp-scripts build --webpack-copy-php --blocks-manifest",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
+		"typecheck": "tsc",
+		"server": "npx @wp-playground/cli start"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "latest",
+		"@wordpress/blocks": "latest",
+		"@wordpress/core-data": "^9.3.0",
+		"@wordpress/i18n": "latest"
+	},
+	"devDependencies": {
+		"@types/react": "latest",
+		"@wordpress/scripts": "^37.3.0",
+		"concurrently": "^10.1.0",
+		"typescript": "latest"
+	}
+}
