@@ -14,6 +14,9 @@
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
+		"test": "npm run typecheck && npm run && npm run test:unit && npm run test:e2e",
+		"test:unit": "node --test tests/unit/selection.test.mts && php tests/unit/extract-post-ids.test.php",
+		"test:e2e": "playwright test",
 		"typecheck": "tsc",
 		"server": "npx @wp-playground/cli start"
 	},

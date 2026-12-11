@@ -1,15 +1,59 @@
 <?php
 /**
- * PHP file to use when rendering the block type on the server to show on the front end.
+ * Server-side rendering for the Editors Choice block.
  *
- * The following variables are exposed to the file:
- *     $attributes (array): The block attributes.
- *     $content (string): The block default content.
- *     $block (WP_Block): The block instance.
+ * @var array    $attributes Block attributes.
+ * @var string   $content    Block default content.
+ * @var WP_Block $block      Block instance.
  *
- * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
+ * @package Learning
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$selected_ids = array_slice(
+	array_values(
+		array_unique(
+			array_filter(
+				array_map(
+					function ( $raw_id ) {
+						$id = filter_var( $raw_id, FILTER_VALIDATE_INT );
+						return ( false !== $id && $id > 0 ) ? $id : 0;
+					},
+					is_array( $attributes['selectedPosts'] ?? null ) ? $attributes['selectedPosts'] : array()
+				)
+			)
+		)
+	),
+	0,
+	3
+);
+
+if ( empty( $selected_ids ) ) {
+	return;
+}
+
+$selected_posts = get_posts(
+	array(
+		'post__in'       => $selected_ids,
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'orderby'        => 'post__in',
+		'posts_per_page' => count( $selected_ids ),
+		'no_found_rows'  => true,
+	)
+);
+
+if ( empty( $selected_posts ) ) {
+	return;
+}
 ?>
-<p <?php echo get_block_wrapper_attributes(); ?>>
-	<?php esc_html_e( 'Editors Choice – hello from a dynamic block!', 'editors-choice' ); ?>
-</p>
+<div <?php echo get_block_wrapper_attributes(); ?>>
+	<ul class="editors-choice-list">
+		<?php foreach ( $selected_posts as $selected_post ) : ?>
+			<li><?php echo esc_html( get_the_title( $selected_post ) ); ?></li>
+		<?php endforeach; ?>
+	</ul>
+</div>

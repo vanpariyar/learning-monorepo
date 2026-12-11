@@ -11,6 +11,7 @@
 		"isolatedModules": true,
 		"verbatimModuleSyntax": true,
 		"moduleDetection": "force",
-		"types": []
+		"allowImportingTsExtensions": true,
+		"types": [ "node" ]
 	}
 }
