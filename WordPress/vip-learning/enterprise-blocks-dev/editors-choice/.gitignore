@@ -31,3 +31,7 @@ node_modules/
 
 # Playwright test artifacts
 artifacts/
+
+# Composer and PHPUnit
+vendor/
+.phpunit.cache/

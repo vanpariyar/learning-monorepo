@@ -15,7 +15,9 @@
 		"plugin-zip": "wp-scripts plugin-zip",
 		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
 		"test": "npm run typecheck && npm run && npm run test:unit && npm run test:e2e",
-		"test:unit": "node --test tests/unit/selection.test.mts && php tests/unit/extract-post-ids.test.php",
+		"test:js": "wp-scripts test-unit-js",
+		"test:php": "vendor/bin/phpunit",
+		"test:unit": "node --test tests/unit/selection.test.mts && npm run test:js && npm run test:php",
 		"test:e2e": "playwright test",
 		"typecheck": "tsc",
 		"server": "npx @wp-playground/cli start"
@@ -27,9 +29,15 @@
 		"@wordpress/i18n": "latest"
 	},
 	"devDependencies": {
+		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/react": "^16.3.3",
+		"@testing-library/user-event": "^14.6.15",
 		"@types/react": "latest",
 		"@wordpress/scripts": "^37.3.0",
 		"concurrently": "^10.1.0",
-		"typescript": "latest"
+		"jsdom": "^31.2.0",
+		"typescript": "latest",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
 	}
 }
