@@ -3,6 +3,11 @@
 	"description": "This Blocks let editors choice their own post to display in frontend.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
+	"autoload": {
+		"psr-4": {
+			"EditorsChoice\\": "includes/"
+		}
+	},
 	"autoload-dev": {
 		"psr-4": {
 			"EditorsChoice\\Tests\\": "tests/unit/"

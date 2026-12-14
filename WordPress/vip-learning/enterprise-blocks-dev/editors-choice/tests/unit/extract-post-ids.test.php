@@ -1,21 +1,15 @@
 <?php
 /**
- * Unit checks for learning_editors_choice_extract_post_ids().
+ * Unit checks for EditorsChoice\PostIdExtractor.
  *
  * @package Learning
  */
 
+use EditorsChoice\PostIdExtractor;
+
 define( 'ABSPATH', __DIR__ . '/' );
 
-function add_action() {}
-function absint( $maybeint ) {
-	return abs( (int) $maybeint );
-}
-function __( $text ) {
-	return $text;
-}
-
-require_once dirname( __DIR__, 2 ) . '/editors-choice.php';
+require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
 function ec_assert_same( $expected, $actual, $message ) {
 	if ( $expected !== $actual ) {
@@ -24,15 +18,17 @@ function ec_assert_same( $expected, $actual, $message ) {
 	}
 }
 
+$extractor = new PostIdExtractor();
+
 ec_assert_same(
 	array(),
-	learning_editors_choice_extract_post_ids( array() ),
+	$extractor->extract_from_blocks( array() ),
 	'Empty block list returns empty array'
 );
 
 ec_assert_same(
 	array( 12, 5, 8 ),
-	learning_editors_choice_extract_post_ids(
+	$extractor->extract_from_blocks(
 		array(
 			array(
 				'blockName' => 'core/paragraph',

@@ -1,44 +1,58 @@
 <?php
 /**
- * Unit tests for functions in editors-choice.php using Brain Monkey and PHPUnit.
+ * Unit tests for EditorsChoice OOP classes using Brain Monkey and PHPUnit.
  *
  * @package Learning
  */
 
 namespace EditorsChoice\Tests;
 
-use Brain\Monkey;
 use Brain\Monkey\Functions;
+use EditorsChoice\BlockRegistrar;
+use EditorsChoice\Contracts\Hookable;
+use EditorsChoice\Plugin;
+use EditorsChoice\PostIdExtractor;
+use EditorsChoice\RestField;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class EditorsChoiceTest extends TestCase {
-	public static function setUpBeforeClass(): void {
-		parent::setUpBeforeClass();
+	public function test_plugin_singleton_and_registered_services(): void {
+		$plugin = Plugin::get_instance();
 
-		if ( ! function_exists( 'learning_editors_choice_extract_post_ids' ) ) {
-			Monkey\setUp();
-			require_once dirname( __DIR__, 2 ) . '/editors-choice.php';
-			Monkey\tearDown();
+		$this->assertSame( $plugin, Plugin::get_instance() );
+		$this->assertSame( dirname( __DIR__, 2 ), $plugin->get_plugin_dir() );
+		$this->assertCount( 2, $plugin->get_services() );
+
+		foreach ( $plugin->get_services() as $service ) {
+			$this->assertInstanceOf( Hookable::class, $service );
 		}
+
+		$this->expectException( \RuntimeException::class );
+		$plugin->__wakeup();
 	}
 
-	public function test_block_init_registers_block_types_from_metadata_collection(): void {
+	public function test_block_registrar_registers_block_types_from_metadata_collection(): void {
 		$plugin_dir = dirname( __DIR__, 2 );
+		$registrar  = new BlockRegistrar( $plugin_dir );
 
 		Functions\expect( 'wp_register_block_types_from_metadata_collection' )
 			->once()
 			->with( $plugin_dir . '/build', $plugin_dir . '/build/blocks-manifest.php' );
 
-		learning_editors_choice_block_init();
+		$registrar->register_blocks();
 	}
 
 	/**
-	 * @return array<string, array{blocks: array<int, array<string, mixed>>, expected: int[]}>
+	 * @return array<string, array{blocks: array<int, mixed>, expected: int[]}>
 	 */
 	public static function provide_extract_post_ids_cases(): array {
 		return array(
 			'empty block list'               => array(
 				'blocks'   => array(),
+				'expected' => array(),
+			),
+			'non-array block entries'        => array(
+				'blocks'   => array( null, 'invalid', 123 ),
 				'expected' => array(),
 			),
 			'non-matching blocks only'       => array(
@@ -101,18 +115,21 @@ class EditorsChoiceTest extends TestCase {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>> $blocks   Parsed blocks.
-	 * @param int[]                            $expected Expected post IDs.
+	 * @param array<int, mixed> $blocks   Parsed blocks.
+	 * @param int[]             $expected Expected post IDs.
 	 */
 	#[DataProvider( 'provide_extract_post_ids_cases' )]
 	public function test_extract_post_ids( array $blocks, array $expected ): void {
-		$this->assertSame( $expected, learning_editors_choice_extract_post_ids( $blocks ) );
+		$extractor = new PostIdExtractor();
+
+		$this->assertSame( $expected, $extractor->extract_from_blocks( $blocks ) );
 	}
 
 	public function test_register_rest_field_registers_schema_and_resolves_post_ids(): void {
 		Functions\stubTranslationFunctions();
 
 		$captured_args = null;
+		$rest_field    = new RestField();
 
 		Functions\expect( 'register_rest_field' )
 			->once()
@@ -127,7 +144,7 @@ class EditorsChoiceTest extends TestCase {
 				)
 			);
 
-		learning_editors_choice_register_rest_field();
+		$rest_field->register_field();
 
 		$this->assertIsArray( $captured_args );
 		$this->assertSame(
@@ -153,7 +170,9 @@ class EditorsChoiceTest extends TestCase {
 	public function test_rest_field_callback_returns_empty_when_id_resolves_to_zero(): void {
 		Functions\stubTranslationFunctions();
 
-		$callback = null;
+		$callback   = null;
+		$rest_field = new RestField();
+
 		Functions\expect( 'register_rest_field' )
 			->once()
 			->andReturnUsing(
@@ -162,7 +181,7 @@ class EditorsChoiceTest extends TestCase {
 				}
 			);
 
-		learning_editors_choice_register_rest_field();
+		$rest_field->register_field();
 
 		Functions\expect( 'absint' )
 			->once()
@@ -177,7 +196,9 @@ class EditorsChoiceTest extends TestCase {
 	public function test_rest_field_callback_returns_empty_when_post_not_found(): void {
 		Functions\stubTranslationFunctions();
 
-		$callback = null;
+		$callback   = null;
+		$rest_field = new RestField();
+
 		Functions\expect( 'register_rest_field' )
 			->once()
 			->andReturnUsing(
@@ -186,7 +207,7 @@ class EditorsChoiceTest extends TestCase {
 				}
 			);
 
-		learning_editors_choice_register_rest_field();
+		$rest_field->register_field();
 
 		Functions\expect( 'absint' )
 			->once()
@@ -206,7 +227,9 @@ class EditorsChoiceTest extends TestCase {
 	public function test_rest_field_callback_parses_post_content_and_extracts_ids(): void {
 		Functions\stubTranslationFunctions();
 
-		$callback = null;
+		$callback   = null;
+		$rest_field = new RestField();
+
 		Functions\expect( 'register_rest_field' )
 			->once()
 			->andReturnUsing(
@@ -215,7 +238,7 @@ class EditorsChoiceTest extends TestCase {
 				}
 			);
 
-		learning_editors_choice_register_rest_field();
+		$rest_field->register_field();
 
 		$post = (object) array(
 			'ID'           => 42,
