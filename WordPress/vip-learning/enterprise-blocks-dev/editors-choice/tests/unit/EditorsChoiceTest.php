@@ -7,6 +7,7 @@
 
 namespace EditorsChoice\Tests;
 
+use Brain\Monkey\Actions;
 use Brain\Monkey\Functions;
 use EditorsChoice\BlockRegistrar;
 use EditorsChoice\Contracts\Hookable;
@@ -33,7 +34,13 @@ class EditorsChoiceTest extends TestCase {
 
 	public function test_block_registrar_registers_block_types_from_metadata_collection(): void {
 		$plugin_dir = dirname( __DIR__, 2 );
-		$registrar  = new BlockRegistrar( $plugin_dir );
+		$registrar  = new BlockRegistrar( $plugin_dir . '/' );
+
+		Actions\expectAdded( 'init' )
+			->once()
+			->with( array( $registrar, 'register_blocks' ) );
+
+		$registrar->register();
 
 		Functions\expect( 'wp_register_block_types_from_metadata_collection' )
 			->once()
@@ -130,6 +137,12 @@ class EditorsChoiceTest extends TestCase {
 
 		$captured_args = null;
 		$rest_field    = new RestField();
+
+		Actions\expectAdded( 'rest_api_init' )
+			->once()
+			->with( array( $rest_field, 'register_field' ) );
+
+		$rest_field->register();
 
 		Functions\expect( 'register_rest_field' )
 			->once()
