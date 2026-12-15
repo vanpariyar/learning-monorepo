@@ -1,0 +1,39 @@
+{
+	"name": "story-rail",
+	"version": "0.1.0",
+	"description": "Example block scaffolded with Create Block tool.",
+	"author": "The WordPress Contributors",
+	"license": "GPL-2.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php --blocks-manifest",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
+		"server": "npx @wp-playground/cli start",
+		"test:unit": "node --test tests/unit/*.test.ts",
+		"test:e2e": "node tests/e2e/story-rail.spec.ts",
+		"typecheck": "tsc"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "latest",
+		"@wordpress/blocks": "latest",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/compose": "^9.3.0",
+		"@wordpress/core-data": "^9.3.0",
+		"@wordpress/data": "^11.3.0",
+		"@wordpress/date": "^6.3.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/html-entities": "^5.3.0",
+		"@wordpress/i18n": "latest"
+	},
+	"devDependencies": {
+		"@types/react": "latest",
+		"@wordpress/scripts": "^37.3.0",
+		"playwright": "^1.66.0",
+		"typescript": "latest"
+	}
+}

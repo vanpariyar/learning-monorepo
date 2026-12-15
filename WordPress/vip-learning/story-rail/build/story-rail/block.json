@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "learning/story-rail",
+  "version": "0.1.0",
+  "title": "Story Rail",
+  "category": "widgets",
+  "icon": "list-view",
+  "description": "Display a newsroom rail of stories from one category, with up to two pinned stories.",
+  "example": {},
+  "attributes": {
+    "categoryId": {
+      "type": "number",
+      "default": 0
+    },
+    "numberOfStories": {
+      "type": "number",
+      "default": 5
+    },
+    "showPublishDate": {
+      "type": "boolean",
+      "default": false
+    },
+    "pinnedStoryIds": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "textdomain": "story-rail",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

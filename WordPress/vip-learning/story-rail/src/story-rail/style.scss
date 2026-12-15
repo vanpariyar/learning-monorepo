@@ -1,0 +1,120 @@
+/**
+ * Styles shared by the frontend and block editor for the Story Rail block.
+ */
+.wp-block-learning-story-rail.story-rail {
+	background-color: #fff;
+	border: 1px solid #dcdcde;
+	border-top: 3px solid #1d2327;
+	border-radius: 2px;
+	color: #1d2327;
+	padding: 1.25rem;
+}
+
+.story-rail__header {
+	align-items: baseline;
+	border-bottom: 1px solid #e5e7eb;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	justify-content: space-between;
+	margin-bottom: 0.75rem;
+	padding-bottom: 0.625rem;
+}
+
+.story-rail__heading {
+	color: #1d2327;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0;
+}
+
+.story-rail__count {
+	color: #50575e;
+	font-size: 0.8125rem;
+}
+
+.story-rail__list {
+	counter-reset: story-rail-counter;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.story-rail__item {
+	border-bottom: 1px solid #f0f0f1;
+	counter-increment: story-rail-counter;
+	display: grid;
+	gap: 0.25rem;
+	grid-template-columns: 1.75rem 1fr;
+	padding-bottom: 0.75rem;
+
+	&::before {
+		color: #50575e;
+		content: counter(story-rail-counter, decimal-leading-zero);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		grid-row: 1 / span 2;
+		line-height: 1.45;
+	}
+
+	&:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+}
+
+.story-rail__item-main {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.story-rail__badge {
+	background-color: #1d2327;
+	border-radius: 2px;
+	color: #fff;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1;
+	padding: 0.25rem 0.45rem;
+	text-transform: uppercase;
+}
+
+.story-rail__link {
+	color: #1d2327;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #005a9c;
+		outline-offset: 2px;
+	}
+}
+
+.story-rail__date {
+	color: #50575e;
+	font-size: 0.8125rem;
+	grid-column: 2;
+}
+
+.story-rail__empty,
+.story-rail__loading {
+	align-items: center;
+	color: #50575e;
+	display: flex;
+	gap: 0.5rem;
+	margin: 0.5rem 0 0;
+}
