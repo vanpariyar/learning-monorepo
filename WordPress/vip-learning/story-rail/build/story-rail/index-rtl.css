@@ -1,11 +1,1 @@
-/*!***************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/story-rail/editor.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************/
-/**
- * The following styles get applied inside the editor only.
- *
- * Replace them with your own styles or remove the file completely.
- */
-.wp-block-learning-story-rail {
-  border: 1px dotted #f00;
-}
+.story-rail-editor__pin-summary{color:#50575e;font-size:12px;margin:0 0 12px}.story-rail-editor__canvas-notice,.story-rail-editor__notice{margin:0 0 12px}.story-rail-editor__problem-list{margin:0;padding-right:16px}.story-rail-editor__pins{display:flex;flex-direction:column;gap:10px}.story-rail-editor__pin-item{border:1px solid #dcdcde;border-radius:2px;padding:8px 10px}.story-rail-editor__pin-title{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:6px;overflow-wrap:break-word}.story-rail-editor__empty-note{color:#50575e;font-size:12px;margin:0}

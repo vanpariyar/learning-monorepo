@@ -12,7 +12,7 @@ import { registerBlockType } from '@wordpress/blocks';
  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
  */
 import './style.scss';
-import Edit from './edit';
+import Edit, { type StoryRailAttributes } from './edit';
 import metadata from './block.json';
 
 /**
@@ -20,7 +20,7 @@ import metadata from './block.json';
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
  */
-registerBlockType( metadata.name, {
+registerBlockType< StoryRailAttributes >( metadata.name, {
 	/**
 	 * @see ./edit.tsx
 	 */

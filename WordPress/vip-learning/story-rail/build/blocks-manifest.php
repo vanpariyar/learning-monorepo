@@ -8,19 +8,49 @@ return array(
 		'version' => '0.1.0',
 		'title' => 'Story Rail',
 		'category' => 'widgets',
-		'icon' => 'editor-ol',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'icon' => 'list-view',
+		'description' => 'Display a newsroom rail of stories from one category, with up to two pinned stories.',
 		'example' => array(
 			
 		),
+		'attributes' => array(
+			'categoryId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'numberOfStories' => array(
+				'type' => 'number',
+				'default' => 5
+			),
+			'showPublishDate' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'pinnedStoryIds' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'number'
+				)
+			)
+		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			)
 		),
 		'textdomain' => 'story-rail',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
-		'render' => 'file:./render.php',
-		'viewScript' => 'file:./view.js'
+		'render' => 'file:./render.php'
 	)
 );
